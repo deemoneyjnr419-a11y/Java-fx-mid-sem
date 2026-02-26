@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="500.0"
+            prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.template.ui.ReportController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <!-- ===== TOP BAR WITH TITLE + BUTTONS ===== -->
+    <top>
+        <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white;">
+
+            <!-- Title -->
+            <Label text="Student Academic Report"
+                   style="-fx-font-size: 26px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2c3e50;" />
+
+            <!-- Action Buttons aligned RIGHT -->
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+
+                <Button text="Import CSV File"
+                        onAction="#importCsv"
+                        style="-fx-background-color: #3498db;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;
+                               -fx-padding: 8 18;
+                               -fx-cursor: hand;" />
+
+                <Button text="Export CSV File"
+                        onAction="#exportCsv"
+                        style="-fx-background-color: #2ecc71;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;
+                               -fx-padding: 8 18;
+                               -fx-cursor: hand;" />
+
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ===== FULL WIDTH TABLE ===== -->
+    <center>
+        <VBox style="-fx-padding: 25;">
+
+            <TableView fx:id="reportTable"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-background-radius: 10;
+                              -fx-border-color: #dcdcdc;
+                              -fx-border-radius: 10;">
+
+                <columns>
+                    <TableColumn fx:id="reportIdColumn" text="Student ID" prefWidth="120"/>
+                    <TableColumn fx:id="reportNameColumn" text="Full Name" prefWidth="170"/>
+                    <TableColumn fx:id="reportProgrammeColumn" text="Programme" prefWidth="150"/>
+                    <TableColumn fx:id="reportLevelColumn" text="Academic Level" prefWidth="120"/>
+                    <TableColumn fx:id="reportGpaColumn" text="GPA Score" prefWidth="100"/>
+                    <TableColumn fx:id="reportStatusColumn" text="Academic Status" prefWidth="150"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

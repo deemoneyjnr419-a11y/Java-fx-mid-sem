@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.template.ui.mainController"
+            style="-fx-background-color: linear-gradient(to bottom, #1f2937, #111827);">
+
+    <!-- ===== HEADER ===== -->
+    <top>
+        <HBox alignment="CENTER"
+              style="-fx-padding: 20;
+                     -fx-background-color: #0f172a;">
+
+            <Label text="University Student Portal"
+                   style="-fx-text-fill: #38bdf8;
+                          -fx-font-size: 26px;
+                          -fx-font-weight: bold;" />
+        </HBox>
+    </top>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <center>
+        <VBox spacing="20"
+              style="-fx-padding: 20;">
+
+            <!-- FORM SECTION -->
+            <GridPane hgap="15" vgap="15"
+                      style="-fx-background-color: #1e293b;
+                             -fx-padding: 20;
+                             -fx-background-radius: 15;">
+
+                <Label text="Registration ID" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="studentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Student Name" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Course" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="programmeField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Year Level" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="levelField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Average Score" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="gpaField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Email Address" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="emailField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Contact Number" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <TextField fx:id="phoneField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="Enrollment Status" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-text-fill: white;"/>
+                <ComboBox fx:id="statusBox" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- BUTTON SECTION -->
+            <HBox spacing="15" alignment="CENTER">
+
+                <Button text="Save Record"
+                        onAction="#handleAddStudent"
+                        style="-fx-background-color: #22c55e;
+                               -fx-text-fill: black;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+                <Button text="Modify Record"
+                        onAction="#handleEditStudent"
+                        style="-fx-background-color: #facc15;
+                               -fx-text-fill: black;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+                <Button text="Remove Record"
+                        onAction="#handleDeleteStudent"
+                        style="-fx-background-color: #ef4444;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+                <Button text="Refresh List"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #3b82f6;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+
+                <Button text="Generate Report"
+                        onAction="#handleOpenReportWindow"
+                        style="-fx-background-color: #a855f7;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+            </HBox>
+
+            <!-- REPORT OPTIONS -->
+            <HBox spacing="15" alignment="CENTER">
+
+                <Label text="Minimum Score:" style="-fx-text-fill: white;"/>
+                <TextField fx:id="gpaThresholdField" prefWidth="100"/>
+
+                <Label text="Order By:" style="-fx-text-fill: white;"/>
+
+                <ComboBox fx:id="sortByComboBox" prefWidth="120">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Name"/>
+                            <String fx:value="GPA"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Button text="Open Report"
+                        onAction="#handleOpenReportWindow"
+                        style="-fx-background-color: #06b6d4;
+                               -fx-text-fill: black;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 15;" />
+            </HBox>
+
+            <!-- TABLE SECTION -->
+            <VBox VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: #1e293b;
+                         -fx-padding: 15;
+                         -fx-background-radius: 15;">
+
+                <Label text="Registered Students"
+                       style="-fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #38bdf8;" />
+
+                <TableView fx:id="studentTable"
+                           VBox.vgrow="ALWAYS">
+
+                    <columns>
+                        <TableColumn fx:id="colId" text="Reg ID" prefWidth="100"/>
+                        <TableColumn fx:id="colName" text="Student Name" prefWidth="150"/>
+                        <TableColumn fx:id="colProgramme" text="Course" prefWidth="120"/>
+                        <TableColumn fx:id="colLevel" text="Year" prefWidth="80"/>
+                        <TableColumn fx:id="colGpa" text="Score" prefWidth="80"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
